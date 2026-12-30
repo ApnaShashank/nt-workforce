@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
 
-export type ThemeId = 'studio' | 'navy' | 'coral' | 'midnight';
+export type ThemeId = 'stone' | 'mint' | 'ivory' | 'obsidian';
 
 export interface Candidate {
   id: string;
@@ -116,10 +116,10 @@ export const imgUrl = (path: string) => {
 };
 
 export const THEMES: { id: ThemeId; name: string; desc: string; swatch: string; accent: string }[] = [
-  { id: 'studio', name: 'Studio Olive', desc: 'Crisp cream + olive & coral', swatch: '#f6f5f1', accent: '#5d7a22' },
-  { id: 'navy', name: 'TalentBridge', desc: 'Official navy & teal', swatch: '#f4f7fa', accent: '#0f6e6e' },
-  { id: 'coral', name: 'Warm Coral', desc: 'Playful sand + coral', swatch: '#fff8f4', accent: '#e04f33' },
-  { id: 'midnight', name: 'Midnight Dark', desc: 'Obsidian + emerald & sky', swatch: '#0b0f17', accent: '#22c55e' },
+  { id: 'stone', name: 'Warm Stone', desc: 'Calm stone & obsidian', swatch: '#e6e7e3', accent: '#141414' },
+  { id: 'mint', name: 'Soft Mint', desc: 'Ice teal & deep slate', swatch: '#e3eceb', accent: '#0f7c78' },
+  { id: 'ivory', name: 'Pure Ivory', desc: 'Crisp white & navy', swatch: '#f3f2ee', accent: '#13263b' },
+  { id: 'obsidian', name: 'Obsidian Dark', desc: 'Dark slate & mint', swatch: '#0f1112', accent: '#bcd8d5' },
 ];
 
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -127,7 +127,7 @@ const YESTERDAY = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
 const TWO_DAYS_AGO = new Date(Date.now() - 172800000).toISOString().slice(0, 10);
 
 export const INITIAL_STATE: AppState = {
-  theme: 'studio',
+  theme: 'stone',
   isAdminLoggedIn: false,
   loggedCandidateId: null,
   companyName: 'NT TalentBridge Enterprises',
@@ -494,7 +494,7 @@ export const INITIAL_STATE: AppState = {
   ],
 };
 
-const STORAGE_KEY = 'nt_workforce_next_v2';
+const STORAGE_KEY = 'nt_workforce_next_v3';
 
 interface StoreCtx {
   state: AppState;
