@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
 
-export type ThemeId = 'stone' | 'mint' | 'ivory' | 'obsidian';
+export type ThemeId = 'daylight' | 'emerald' | 'terracotta' | 'slate';
 
 export interface Candidate {
   id: string;
@@ -116,10 +116,10 @@ export const imgUrl = (path: string) => {
 };
 
 export const THEMES: { id: ThemeId; name: string; desc: string; swatch: string; accent: string }[] = [
-  { id: 'stone', name: 'Warm Stone', desc: 'Calm stone & obsidian', swatch: '#e6e7e3', accent: '#141414' },
-  { id: 'mint', name: 'Soft Mint', desc: 'Ice teal & deep slate', swatch: '#e3eceb', accent: '#0f7c78' },
-  { id: 'ivory', name: 'Pure Ivory', desc: 'Crisp white & navy', swatch: '#f3f2ee', accent: '#13263b' },
-  { id: 'obsidian', name: 'Obsidian Dark', desc: 'Dark slate & mint', swatch: '#0f1112', accent: '#bcd8d5' },
+  { id: 'daylight', name: 'Daylight Blue', desc: 'Warm paper & cobalt', swatch: '#faf9f5', accent: '#1d4ed8' },
+  { id: 'emerald', name: 'Emerald Ops', desc: 'Soft sage & emerald', swatch: '#f6faf8', accent: '#047857' },
+  { id: 'terracotta', name: 'Terracotta', desc: 'Warm sand & rust', swatch: '#fcf8f5', accent: '#c2410c' },
+  { id: 'slate', name: 'Slate Night', desc: 'Deep slate & sky', swatch: '#0f172a', accent: '#3b82f6' },
 ];
 
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -127,7 +127,7 @@ const YESTERDAY = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
 const TWO_DAYS_AGO = new Date(Date.now() - 172800000).toISOString().slice(0, 10);
 
 export const INITIAL_STATE: AppState = {
-  theme: 'stone',
+  theme: 'daylight',
   isAdminLoggedIn: false,
   loggedCandidateId: null,
   companyName: 'NT TalentBridge Enterprises',
@@ -494,7 +494,7 @@ export const INITIAL_STATE: AppState = {
   ],
 };
 
-const STORAGE_KEY = 'nt_workforce_next_v3';
+const STORAGE_KEY = 'nt_workforce_next_v4';
 
 interface StoreCtx {
   state: AppState;

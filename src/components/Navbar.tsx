@@ -3,8 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { Palette, Check } from 'lucide-react';
-import NtLogo from '@/components/NtLogo';
+import { Palette, Check, LogIn } from 'lucide-react';
 import { THEMES, useApp } from '@/lib/store';
 
 export default function Navbar() {
@@ -25,17 +24,20 @@ export default function Navbar() {
     target === '/' ? pathname === '/' : pathname.startsWith(target);
 
   return (
-    <header className="topbar">
-      <div className="topbar-inner">
+    <header className="nav-bar">
+      <div className="nav-inner">
         <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
-          <NtLogo size={36} />
-          <span style={{ fontWeight: 700, fontSize: 16, letterSpacing: '-0.02em' }}>NT TalentBridge</span>
+          <span className="brand-mark">NT</span>
+          <span style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.15 }}>
+            <strong style={{ fontSize: 15, letterSpacing: '-0.01em' }}>NT TalentBridge</strong>
+            <span style={{ fontSize: 11, color: 'var(--ink-3)', fontWeight: 500 }}>Workforce Ops</span>
+          </span>
         </Link>
 
-        <nav className="nav-pills" aria-label="Primary navigation">
-          <Link href="/" className={`nav-pill ${isActive('/') ? 'active' : ''}`}>Overview</Link>
-          <Link href="/candidate" className={`nav-pill ${isActive('/candidate') ? 'active' : ''}`}>Candidate App</Link>
-          <Link href="/admin" className={`nav-pill ${isActive('/admin') ? 'active' : ''}`}>Admin Panel</Link>
+        <nav className="nav-tabs" aria-label="Main navigation">
+          <Link href="/" className={`nav-tab ${isActive('/') ? 'active' : ''}`}>Overview</Link>
+          <Link href="/candidate" className={`nav-tab ${isActive('/candidate') ? 'active' : ''}`}>Candidate App</Link>
+          <Link href="/admin" className={`nav-tab ${isActive('/admin') ? 'active' : ''}`}>Admin Panel</Link>
         </nav>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -43,35 +45,41 @@ export default function Navbar() {
             <button
               type="button"
               className="icon-btn"
-              aria-label="Change color theme"
+              aria-label="Switch color theme"
+              title="Switch color theme"
               onClick={() => setOpenTheme((v) => !v)}
             >
-              <Palette size={16} />
+              <Palette size={17} />
             </button>
             {openTheme && (
               <div className="theme-menu" role="menu">
+                <div style={{ padding: '4px 8px', fontSize: 11, fontWeight: 700, color: 'var(--ink-3)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  Theme
+                </div>
                 {THEMES.map((t) => (
                   <button
                     key={t.id}
                     type="button"
-                    className={`theme-option ${state.theme === t.id ? 'active' : ''}`}
+                    className={`theme-opt ${state.theme === t.id ? 'active' : ''}`}
                     onClick={() => { setTheme(t.id); setOpenTheme(false); }}
                   >
-                    <span className="theme-dot" style={{ background: t.swatch }}>
-                      <span className="theme-dot-inner" style={{ background: t.accent }} />
+                    <span className="theme-swatch" style={{ background: t.swatch }}>
+                      <span style={{ width: 10, height: 10, borderRadius: 999, background: t.accent }} />
                     </span>
                     <span style={{ flex: 1 }}>
                       <strong style={{ display: 'block', fontSize: 13 }}>{t.name}</strong>
-                      <span style={{ display: 'block', fontSize: 11, color: 'var(--mu)' }}>{t.desc}</span>
+                      <span style={{ display: 'block', fontSize: 11, color: 'var(--ink-3)' }}>{t.desc}</span>
                     </span>
-                    {state.theme === t.id && <Check size={14} style={{ color: 'var(--ac)' }} />}
+                    {state.theme === t.id && <Check size={14} style={{ color: 'var(--primary)' }} />}
                   </button>
                 ))}
               </div>
             )}
           </div>
 
-          <Link href="/login" className="btn btn-dark btn-sm">Login</Link>
+          <Link href="/login" className="btn btn-primary btn-sm">
+            <LogIn size={15} /> Login
+          </Link>
         </div>
       </div>
     </header>
